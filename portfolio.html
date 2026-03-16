@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amandine Summer Lhommet — Intelligence & Security Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<style>
+:root {
+  --ink: #1a1714;
+  --paper: #f5f0e8;
+  --paper-dark: #ede6d6;
+  --accent: #8b3a2a;
+  --accent-light: #c4634f;
+  --accent-pale: #f0ddd9;
+  --muted: #7a7068;
+  --border: #d4cbbf;
+  --white: #fdfaf5;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: var(--paper);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3rem;
+  height: 60px;
+}
+
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.nav-logo span {
+  color: var(--accent);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2.5rem;
+}
+
+nav ul a {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+nav ul a:hover { color: var(--accent); }
+
+/* ─── HERO ─── */
+#hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 60px;
+}
+
+.hero-left {
+  padding: 7rem 4rem 5rem 6rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-right: 1px solid var(--border);
+}
+
+.hero-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hero-tag::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: var(--accent);
+  display: block;
+}
+
+.hero-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.8rem, 5vw, 4.2rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.3rem;
+}
+
+.hero-name strong {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.hero-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--muted);
+  margin-bottom: 2.5rem;
+  line-height: 1.5;
+}
+
+.hero-bio {
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: #4a4440;
+  max-width: 480px;
+  margin-bottom: 3rem;
+}
+
+.hero-langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 3rem;
+}
+
+.lang-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+}
+
+.btn-primary {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.75rem;
+  background: var(--accent);
+  color: var(--white);
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.btn-primary:hover { background: var(--ink); }
+
+.btn-secondary {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.75rem;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.btn-secondary:hover { border-color: var(--ink); color: var(--ink); }
+
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 5rem 4rem;
+  background: var(--paper-dark);
+  gap: 2rem;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  width: 100%;
+  max-width: 400px;
+}
+
+.stat-cell {
+  background: var(--paper-dark);
+  padding: 2rem 1.5rem;
+}
+
+.stat-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem;
+  font-weight: 300;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+
+.stat-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.expertise-list {
+  width: 100%;
+  max-width: 400px;
+}
+
+.expertise-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: #4a4440;
+}
+
+.expertise-item:last-child { border-bottom: none; }
+
+.expertise-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* ─── SECTIONS ─── */
+section {
+  padding: 6rem 6rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  margin-bottom: 4rem;
+}
+
+.section-number {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+
+.section-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ─── MAP SECTION ─── */
+#map-section { padding: 6rem; }
+
+.map-controls {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.map-filter {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.5rem 1.2rem;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.map-filter.active, .map-filter:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--white);
+}
+
+.map-wrapper {
+  border: 1px solid var(--border);
+  overflow: hidden;
+  position: relative;
+}
+
+#risk-map {
+  height: 560px;
+  width: 100%;
+}
+
+.map-legend {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.map-upload-zone {
+  margin-top: 2rem;
+  border: 1px dashed var(--border);
+  padding: 1.5rem 2rem;
+  background: var(--paper-dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.upload-text {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.upload-text strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.upload-hint {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  margin-top: 0.25rem;
+}
+
+.upload-btn {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.6rem 1.4rem;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.upload-btn:hover { background: var(--accent); color: var(--white); }
+
+#file-input { display: none; }
+
+/* ─── EXPERIENCE ─── */
+#experience { background: var(--paper); }
+
+.exp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--border);
+}
+
+.exp-item {
+  padding: 2.5rem;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  transition: background 0.2s;
+}
+
+.exp-item:hover { background: var(--paper-dark); }
+.exp-item:nth-child(even) { border-right: none; }
+.exp-item:nth-last-child(-n+2) { border-bottom: none; }
+
+.exp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+  gap: 1rem;
+}
+
+.exp-company {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.exp-date {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  padding-top: 0.3rem;
+}
+
+.exp-role {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-style: italic;
+  margin-bottom: 1rem;
+}
+
+.exp-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.exp-bullets li {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: #4a4440;
+  padding-left: 1rem;
+  position: relative;
+}
+
+.exp-bullets li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-size: 0.7rem;
+}
+
+/* ─── PUBLICATIONS ─── */
+#publications { background: var(--paper-dark); }
+
+.pub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+}
+
+.pub-card {
+  background: var(--white);
+  padding: 2rem;
+  transition: background 0.2s;
+  cursor: pointer;
+}
+
+.pub-card:hover { background: var(--accent-pale); }
+
+.pub-type {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.pub-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 0.75rem;
+  color: var(--ink);
+}
+
+.pub-desc {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.pub-region {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.region-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  padding: 0.2rem 0.6rem;
+  background: var(--paper-dark);
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+/* ─── ABOUT / EDUCATION ─── */
+#about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  background: var(--paper);
+  padding: 6rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.about-left .section-header { margin-bottom: 2rem; }
+
+.about-text {
+  font-size: 0.9rem;
+  line-height: 1.85;
+  color: #4a4440;
+  margin-bottom: 1.5rem;
+}
+
+.edu-block {
+  border-left: 2px solid var(--accent);
+  padding-left: 1.5rem;
+  margin-top: 2rem;
+}
+
+.edu-school {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.edu-degree {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-style: italic;
+  margin-bottom: 0.5rem;
+}
+
+.edu-thesis {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+}
+
+.skills-section { padding-top: 1rem; }
+
+.skills-group {
+  margin-bottom: 2rem;
+}
+
+.skills-group-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.skills-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skill-tag {
+  font-size: 0.8rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--border);
+  color: #4a4440;
+  background: var(--paper-dark);
+}
+
+/* ─── FOOTER ─── */
+footer {
+  padding: 3rem 6rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.footer-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 300;
+}
+
+.footer-contact {
+  display: flex;
+  gap: 2rem;
+}
+
+.footer-contact a {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-contact a:hover { color: var(--paper); }
+
+/* ─── LEAFLET OVERRIDES ─── */
+.leaflet-container {
+  background: #e8e0d4;
+  font-family: 'DM Mono', monospace;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 0;
+  border: 1px solid var(--border);
+  box-shadow: 4px 4px 0 rgba(0,0,0,0.08);
+  background: var(--white);
+}
+
+.leaflet-popup-tip { background: var(--white); }
+
+.popup-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.popup-type {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.popup-desc {
+  font-size: 0.78rem;
+  color: #4a4440;
+  line-height: 1.5;
+}
+
+.popup-risk {
+  display: inline-block;
+  margin-top: 8px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  padding: 2px 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Scroll animations */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 900px) {
+  #hero { grid-template-columns: 1fr; }
+  .hero-left { padding: 5rem 2rem 3rem; border-right: none; }
+  .hero-right { padding: 3rem 2rem; }
+  section, #map-section, #about { padding: 4rem 2rem; }
+  .exp-grid, .pub-grid { grid-template-columns: 1fr; }
+  .exp-item:nth-child(even) { border-right: 1px solid var(--border); }
+  #about { grid-template-columns: 1fr; gap: 3rem; }
+  footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem; }
+  nav { padding: 0 1.5rem; }
+  nav ul { gap: 1.2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">A.<span>S</span>.L</a>
+  <ul>
+    <li><a href="#map-section">Map</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#publications">Reports</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Intelligence &amp; Security Analyst</div>
+    <h1 class="hero-name">
+      Amandine<br>Summer<br><strong>Lhommet</strong>
+    </h1>
+    <p class="hero-subtitle">Geopolitical Risk · Crisis Management · HUMINT · OSINT</p>
+    <p class="hero-bio">
+      Six years spanning risk consultancy, open-source intelligence, crisis operations and disinformation research across LATAM, Africa, Asia and Europe. From coordinating evacuations in Haiti to mapping homicide patterns in Mexico City — I turn complex environments into actionable intelligence.
+    </p>
+    <div class="hero-langs">
+      <span class="lang-tag">🇬🇧 English</span>
+      <span class="lang-tag">🇫🇷 Français</span>
+      <span class="lang-tag">🇪🇸 Español</span>
+      <span class="lang-tag">🇯🇵 Japanese A1</span>
+      <span class="lang-tag">🇨🇳 Chinese HSK2</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#map-section" class="btn-primary">View Risk Map</a>
+      <a href="#experience" class="btn-secondary">Full Experience</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-grid">
+      <div class="stat-cell">
+        <div class="stat-number">6+</div>
+        <div class="stat-label">Years in Intelligence &amp; Risk</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-number">4</div>
+        <div class="stat-label">Regions Covered</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-number">5</div>
+        <div class="stat-label">Languages</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-number">7</div>
+        <div class="stat-label">AI Models Benchmarked</div>
+      </div>
+    </div>
+    <div class="expertise-list">
+      <div class="expertise-item"><div class="expertise-dot"></div>Geopolitical & Security Risk Analysis</div>
+      <div class="expertise-item"><div class="expertise-dot"></div>OSINT &amp; HUMINT Investigations</div>
+      <div class="expertise-item"><div class="expertise-dot"></div>Crisis Management &amp; Operations</div>
+      <div class="expertise-item"><div class="expertise-dot"></div>Disinformation &amp; Information Operations</div>
+      <div class="expertise-item"><div class="expertise-dot"></div>Geospatial Visualization (Python)</div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP SECTION -->
+<div id="map-section" class="fade-in">
+  <div class="section-header">
+    <span class="section-number">01</span>
+    <h2 class="section-title">Global Risk Intelligence Map</h2>
+    <div class="section-line"></div>
+  </div>
+  <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1.5rem; max-width:700px;">
+    An interactive overview of key geopolitical risk zones, conflict areas and incidents covered in my analytical work. Click any marker for details. Upload your own CSV/JSON data to overlay custom datasets.
+  </p>
+
+  <div class="map-controls">
+    <button class="map-filter active" onclick="filterMap('all', this)">All</button>
+    <button class="map-filter" onclick="filterMap('conflict', this)">Conflict</button>
+    <button class="map-filter" onclick="filterMap('crisis', this)">Crisis Operations</button>
+    <button class="map-filter" onclick="filterMap('disinfo', this)">Disinformation</button>
+    <button class="map-filter" onclick="filterMap('crime', this)">Organized Crime</button>
+    <button class="map-filter" onclick="filterMap('cyber', this)">Cyber / Dark Web</button>
+  </div>
+
+  <div class="map-wrapper">
+    <div id="risk-map"></div>
+  </div>
+
+  <div class="map-legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#c0392b"></div>Conflict / Armed Violence</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#e67e22"></div>Crisis Operations</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#8e44ad"></div>Disinformation</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#2c3e50"></div>Organized Crime</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#1a7a6e"></div>Cyber / Dark Web</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#d4cbbf"></div>Uploaded Data</div>
+  </div>
+
+  <div class="map-upload-zone">
+    <div>
+      <div class="upload-text"><strong>Import your own data</strong></div>
+      <div class="upload-hint">Supported: CSV (lat, lon, title, description, type) · GeoJSON</div>
+    </div>
+    <button class="upload-btn" onclick="document.getElementById('file-input').click()">Upload CSV / JSON</button>
+    <input type="file" id="file-input" accept=".csv,.json,.geojson" onchange="handleFileUpload(event)">
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="fade-in">
+  <div class="section-header">
+    <span class="section-number">02</span>
+    <h2 class="section-title">Professional Experience</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="exp-grid">
+    <div class="exp-item">
+      <div class="exp-header">
+        <div class="exp-company">Opimas</div>
+        <div class="exp-date">Sept 2024 – Present</div>
+      </div>
+      <div class="exp-role">Business Analyst — Strategic Intelligence & AI Benchmarking</div>
+      <ul class="exp-bullets">
+        <li>Benchmarked 7 AI models across complex business intelligence tasks</li>
+        <li>C-level HUMINT-style interviews across Private Markets, Trading & RegTech</li>
+        <li>Led market sizing analysis using PitchBook and proprietary databases</li>
+        <li>Produced report on AI applications in financial services</li>
+      </ul>
+    </div>
+    <div class="exp-item">
+      <div class="exp-header">
+        <div class="exp-company">ARCIS International</div>
+        <div class="exp-date">Apr 2023 – Sept 2024</div>
+      </div>
+      <div class="exp-role">Intelligence Analyst & Project Manager</div>
+      <ul class="exp-bullets">
+        <li>Intelligence reports on geopolitical crises across LATAM, Asia, Africa & Europe</li>
+        <li>Interactive Python map of all 2023 Mexico City homicides</li>
+        <li>Coordinated Haiti evacuation via helicopter to Dominican Republic</li>
+        <li>Managed subcontractors across security missions in Mexico</li>
+      </ul>
+    </div>
+    <div class="exp-item">
+      <div class="exp-header">
+        <div class="exp-company">CS&A International</div>
+        <div class="exp-date">Sept 2018 – Sept 2023</div>
+      </div>
+      <div class="exp-role">Crisis Management Consultant</div>
+      <ul class="exp-bullets">
+        <li>Designed crisis simulation scenarios across multiple countries</li>
+        <li>Authored sections of "25 Years of Crises in Review"</li>
+        <li>Developed crisis management & cybersecurity e-learning programs</li>
+      </ul>
+    </div>
+    <div class="exp-item">
+      <div class="exp-header">
+        <div class="exp-company">CybelAngel</div>
+        <div class="exp-date">Jun – Dec 2022</div>
+      </div>
+      <div class="exp-role">Information Security Analyst</div>
+      <ul class="exp-bullets">
+        <li>Managed portfolio of 10 clients in data leak investigations</li>
+        <li>Dark web monitoring & cybersecurity threat analysis</li>
+      </ul>
+    </div>
+    <div class="exp-item">
+      <div class="exp-header">
+        <div class="exp-company">UNODC México</div>
+        <div class="exp-date">Jan – Apr 2023</div>
+      </div>
+      <div class="exp-role">Researcher — Organized Crime & Environment</div>
+      <ul class="exp-bullets">
+        <li>Researched impact of organized crime on the environment in Michoacán</li>
+      </ul>
+    </div>
+    <div class="exp-item">
+      <div class="exp-header">
+        <div class="exp-company">Geos</div>
+        <div class="exp-date">Jun – Dec 2021</div>
+      </div>
+      <div class="exp-role">Security Analyst</div>
+      <ul class="exp-bullets">
+        <li>Real-time security alerts for EU Delegations across LATAM</li>
+        <li>Political analysis reports for diplomatic missions</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications" class="fade-in">
+  <div class="section-header">
+    <span class="section-number">03</span>
+    <h2 class="section-title">Reports & Publications</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="pub-grid">
+    <div class="pub-card">
+      <div class="pub-type">Intelligence Report</div>
+      <div class="pub-title">Haiti Crisis Map &amp; Geospatial Insecurity Analysis</div>
+      <div class="pub-desc">Detailed crisis cartography of Haiti with geospatial visualizations of gang-controlled territories and insecurity zones.</div>
+      <div class="pub-region">
+        <span class="region-tag">Haiti</span>
+        <span class="region-tag">LATAM</span>
+        <span class="region-tag">GIS</span>
+      </div>
+    </div>
+    <div class="pub-card">
+      <div class="pub-type">Data Visualization</div>
+      <div class="pub-title">Mexico City Homicide Interactive Map (2023)</div>
+      <div class="pub-desc">Python-programmed interactive map of all recorded homicides in Mexico City, enabling granular spatial analysis of urban violence patterns.</div>
+      <div class="pub-region">
+        <span class="region-tag">Mexico</span>
+        <span class="region-tag">Python</span>
+        <span class="region-tag">OSINT</span>
+      </div>
+    </div>
+    <div class="pub-card">
+      <div class="pub-type">Policy Paper</div>
+      <div class="pub-title">Dissemination of Misleading Information and Social Media</div>
+      <div class="pub-desc">Master's thesis examining the mechanisms of disinformation spread across social platforms and their geopolitical implications.</div>
+      <div class="pub-region">
+        <span class="region-tag">Disinformation</span>
+        <span class="region-tag">InfoOps</span>
+        <span class="region-tag">Sciences Po</span>
+      </div>
+    </div>
+    <div class="pub-card">
+      <div class="pub-type">Publication</div>
+      <div class="pub-title">25 Years of Crises in Review (CS&amp;A)</div>
+      <div class="pub-desc">Contributing author to CS&A International's landmark retrospective on major global crises and organizational crisis response frameworks.</div>
+      <div class="pub-region">
+        <span class="region-tag">Crisis Mgmt</span>
+        <span class="region-tag">Global</span>
+      </div>
+    </div>
+    <div class="pub-card">
+      <div class="pub-type">Intelligence Report</div>
+      <div class="pub-title">AI in Financial Services: Competitive Landscape</div>
+      <div class="pub-desc">Comprehensive benchmarking of 7 AI models for business intelligence applications in Private Markets, Trading and RegTech.</div>
+      <div class="pub-region">
+        <span class="region-tag">AI</span>
+        <span class="region-tag">FinTech</span>
+        <span class="region-tag">Opimas</span>
+      </div>
+    </div>
+    <div class="pub-card">
+      <div class="pub-type">Research</div>
+      <div class="pub-title">Organized Crime &amp; Environmental Impact in Michoacán</div>
+      <div class="pub-desc">UNODC field research on the nexus between cartel activity and environmental degradation in one of Mexico's most contested states.</div>
+      <div class="pub-region">
+        <span class="region-tag">Mexico</span>
+        <span class="region-tag">UNODC</span>
+        <span class="region-tag">Env. Crime</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<div id="about" class="fade-in">
+  <div class="about-left">
+    <div class="section-header">
+      <span class="section-number">04</span>
+      <h2 class="section-title">About</h2>
+    </div>
+    <p class="about-text">
+      I'm an intelligence and security analyst with a rare combination of field operations experience and analytical depth. I've worked across the full spectrum — from writing daily threat assessments for EU Delegations in LATAM to coordinating live evacuations under crisis conditions in Haiti.
+    </p>
+    <p class="about-text">
+      My work sits at the intersection of geopolitical analysis, open-source investigation, and strategic communication. I bring a journalist's instinct for narrative combined with the rigour of intelligence tradecraft — producing products that are both analytically sound and decision-ready.
+    </p>
+    <div class="edu-block">
+      <div class="edu-school">Sciences Po Lille</div>
+      <div class="edu-degree">Master's — European & International Careers<br>Major: Strategy, Intelligence & Risk Management</div>
+      <div class="edu-thesis">Thesis: Dissemination of Misleading Information &amp; Social Media</div>
+    </div>
+  </div>
+  <div class="skills-section">
+    <div class="section-header" style="margin-bottom: 2rem;">
+      <span class="section-number" style="opacity:0">04</span>
+      <h2 class="section-title">Skills</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-group">
+      <div class="skills-group-label">Intelligence & Analysis</div>
+      <div class="skills-tags">
+        <span class="skill-tag">OSINT</span>
+        <span class="skill-tag">HUMINT</span>
+        <span class="skill-tag">Threat Analysis</span>
+        <span class="skill-tag">Risk Assessment</span>
+        <span class="skill-tag">Media Monitoring</span>
+        <span class="skill-tag">Dark Web</span>
+      </div>
+    </div>
+    <div class="skills-group">
+      <div class="skills-group-label">Technical</div>
+      <div class="skills-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Geospatial Mapping</span>
+        <span class="skill-tag">PitchBook</span>
+        <span class="skill-tag">AI Benchmarking</span>
+        <span class="skill-tag">Data Visualization</span>
+      </div>
+    </div>
+    <div class="skills-group">
+      <div class="skills-group-label">Operations</div>
+      <div class="skills-tags">
+        <span class="skill-tag">Crisis Management</span>
+        <span class="skill-tag">Evacuation Coordination</span>
+        <span class="skill-tag">Subcontractor Management</span>
+        <span class="skill-tag">Client Briefings</span>
+      </div>
+    </div>
+    <div class="skills-group">
+      <div class="skills-group-label">Sectors</div>
+      <div class="skills-tags">
+        <span class="skill-tag">LATAM</span>
+        <span class="skill-tag">West Africa</span>
+        <span class="skill-tag">Southeast Asia</span>
+        <span class="skill-tag">Europe</span>
+        <span class="skill-tag">Financial Services</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Amandine Summer Lhommet</div>
+  <div class="footer-contact">
+    <a href="mailto:amandinelhommet22@gmail.com">amandinelhommet22@gmail.com</a>
+    <a href="tel:+33649850444">+33 6 49 85 04 44</a>
+  </div>
+</footer>
+
+<script>
+// ─── MAP INIT ───
+const map = L.map('risk-map', {
+  center: [20, 10],
+  zoom: 2,
+  zoomControl: true,
+  attributionControl: false
+});
+
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+  maxZoom: 18
+}).addTo(map);
+
+// Risk data
+const riskData = [
+  // LATAM
+  { lat: 18.97, lon: -72.33, title: 'Port-au-Prince, Haiti', type: 'crisis', risk: 'Critical', desc: 'Coordinated client evacuation via helicopter to Dominican Republic amidst gang violence surge (2023–2024).' },
+  { lat: 19.43, lon: -99.13, title: 'Mexico City, Mexico', type: 'crime', risk: 'High', desc: 'Python-programmed interactive map of 8,000+ homicide incidents. Deep-dive spatial analysis of urban violence patterns across colonias.' },
+  { lat: 19.70, lon: -101.18, title: 'Michoacán, Mexico', type: 'crime', risk: 'Critical', desc: 'UNODC field research on cartel impact on the environment — avocado, logging, and mining nexus with organized crime.' },
+  { lat: -34.60, lon: -58.38, title: 'Buenos Aires, Argentina', type: 'conflict', risk: 'Medium', desc: 'Sociopolitical monitoring: political instability, economic crisis, and protest dynamics under Milei administration.' },
+  { lat: 4.71, lon: -74.07, title: 'Colombia', type: 'conflict', risk: 'High', desc: 'Peace process monitoring, FARC dissident activity, and coca economy dynamics.' },
+  { lat: -15.78, lon: -47.93, title: 'Brazil', type: 'disinfo', risk: 'High', desc: 'Information operations analysis: election disinformation, Bolsonaro network activity, and institutional erosion.' },
+
+  // Africa
+  { lat: 15.55, lon: 32.53, title: 'Sudan', type: 'conflict', risk: 'Critical', desc: 'Ongoing SAF-RSF civil war analysis. Geospatial tracking of front lines, displacement patterns and aid corridor disruptions.' },
+  { lat: 12.36, lon: -1.53, title: 'Burkina Faso / Sahel', type: 'conflict', risk: 'Critical', desc: 'Jihadist insurgency spread across the Sahel tri-border zone. JNIM and ISGS activity mapping.' },
+  { lat: 6.37, lon: 2.42, title: 'West Africa (Benin/Niger)', type: 'conflict', risk: 'High', desc: 'Coup contagion analysis across ECOWAS. Wagner Group presence and Russian influence operations.' },
+  { lat: -4.32, lon: 15.32, title: 'DRC', type: 'conflict', risk: 'Critical', desc: 'M23 resurgence, Rwandan involvement, and mineral resource conflict in eastern DRC.' },
+
+  // Asia
+  { lat: 23.69, lon: 120.96, title: 'Taiwan Strait', type: 'conflict', risk: 'High', desc: 'Cross-strait tensions analysis: PLA military exercises, grey-zone operations, and US-China signalling.' },
+  { lat: 34.52, lon: 69.17, title: 'Afghanistan', type: 'conflict', risk: 'Critical', desc: 'Taliban consolidation, humanitarian crisis, and regional spillover effects since 2021 withdrawal.' },
+  { lat: 16.87, lon: 96.19, title: 'Myanmar', type: 'conflict', risk: 'Critical', desc: 'Post-coup civil war analysis. Ethnic armed organization advances and junta territorial losses (2024).' },
+  { lat: 1.35, lon: 103.82, title: 'Singapore / SE Asia', type: 'disinfo', risk: 'Medium', desc: 'Regional disinformation landscape: state-linked influence operations targeting Southeast Asian electorates.' },
+
+  // Europe
+  { lat: 48.38, lon: 31.17, title: 'Ukraine', type: 'conflict', risk: 'Critical', desc: 'Front-line analysis, battlefield dynamics, and information operations monitoring since February 2022 invasion.' },
+  { lat: 41.69, lon: 44.83, title: 'South Caucasus', type: 'conflict', risk: 'High', desc: 'Armenia-Azerbaijan tensions post-Nagorno-Karabakh. Russian peacekeeping withdrawal dynamics.' },
+  { lat: 41.33, lon: 19.83, title: 'Western Balkans', type: 'disinfo', risk: 'Medium', desc: 'Russian and Chinese influence operations in Serbia, Bosnia, and North Macedonia. EU accession vulnerabilities.' },
+
+  // Cyber / Dark Web
+  { lat: 55.75, lon: 37.62, title: 'Russia — Cyber Operations', type: 'cyber', risk: 'Critical', desc: 'State-sponsored threat actor tracking: GRU, SVR, FSB-linked operations targeting critical infrastructure and elections.' },
+  { lat: 39.91, lon: 116.39, title: 'China — APT Activity', type: 'cyber', risk: 'High', desc: 'APT41, APT10 activity monitoring. Supply chain intrusion and espionage campaigns against financial sector clients.' },
+];
+
+const typeColors = {
+  conflict: '#c0392b',
+  crisis:   '#e67e22',
+  disinfo:  '#8e44ad',
+  crime:    '#2c3e50',
+  cyber:    '#1a7a6e',
+  uploaded: '#9b8ea0'
+};
+
+const riskColors = {
+  Critical: '#c0392b',
+  High:     '#e67e22',
+  Medium:   '#f1c40f',
+  Low:      '#27ae60'
+};
+
+let allMarkers = [];
+
+function createMarker(d) {
+  const color = typeColors[d.type] || typeColors.uploaded;
+  const icon = L.divIcon({
+    className: '',
+    html: `<div style="width:14px;height:14px;border-radius:50%;background:${color};border:2px solid white;box-shadow:0 2px 6px rgba(0,0,0,0.3);cursor:pointer;transition:transform 0.15s" onmouseover="this.style.transform='scale(1.5)'" onmouseout="this.style.transform='scale(1)'"></div>`,
+    iconSize: [14, 14],
+    iconAnchor: [7, 7]
+  });
+  const marker = L.marker([d.lat, d.lon], { icon });
+  marker.bindPopup(`
+    <div class="popup-title">${d.title}</div>
+    <div class="popup-type">${d.type.charAt(0).toUpperCase()+d.type.slice(1)}</div>
+    <div class="popup-desc">${d.desc}</div>
+    <span class="popup-risk" style="background:${riskColors[d.risk]||'#999'};color:white">${d.risk}</span>
+  `, { maxWidth: 280 });
+  marker._type = d.type;
+  return marker;
+}
+
+riskData.forEach(d => {
+  const m = createMarker(d);
+  m.addTo(map);
+  allMarkers.push(m);
+});
+
+function filterMap(type, btn) {
+  document.querySelectorAll('.map-filter').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  allMarkers.forEach(m => {
+    if (type === 'all' || m._type === type) {
+      if (!map.hasLayer(m)) m.addTo(map);
+    } else {
+      if (map.hasLayer(m)) map.removeLayer(m);
+    }
+  });
+}
+
+// ─── FILE UPLOAD ───
+function handleFileUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const text = e.target.result;
+      if (file.name.endsWith('.csv')) parseCSV(text);
+      else parseJSON(text);
+    } catch(err) {
+      alert('Could not parse file. Ensure CSV has columns: lat, lon, title, description, type');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function parseCSV(text) {
+  const lines = text.trim().split('\n');
+  const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
+  const latI = headers.indexOf('lat'), lonI = headers.indexOf('lon');
+  const titleI = headers.indexOf('title'), descI = headers.indexOf('description');
+  const typeI = headers.indexOf('type');
+  if (latI < 0 || lonI < 0) { alert('CSV must have lat and lon columns'); return; }
+  let count = 0;
+  for (let i = 1; i < lines.length; i++) {
+    const cols = lines[i].split(',').map(c => c.trim().replace(/^"|"$/g,''));
+    if (!cols[latI] || !cols[lonI]) continue;
+    const d = {
+      lat: parseFloat(cols[latI]), lon: parseFloat(cols[lonI]),
+      title: cols[titleI] || `Point ${i}`,
+      desc: cols[descI] || '',
+      type: cols[typeI] || 'uploaded',
+      risk: 'Custom'
+    };
+    const m = createMarker(d);
+    m.addTo(map); allMarkers.push(m); count++;
+  }
+  alert(`✓ Loaded ${count} points from CSV`);
+}
+
+function parseJSON(text) {
+  const data = JSON.parse(text);
+  const items = Array.isArray(data) ? data : (data.features || []);
+  let count = 0;
+  items.forEach((item, i) => {
+    let lat, lon, title, desc, type;
+    if (item.geometry) {
+      [lon, lat] = item.geometry.coordinates;
+      const p = item.properties || {};
+      title = p.title || p.name || `Feature ${i+1}`;
+      desc = p.description || p.desc || '';
+      type = p.type || 'uploaded';
+    } else {
+      lat = item.lat; lon = item.lon;
+      title = item.title || `Point ${i+1}`;
+      desc = item.description || item.desc || '';
+      type = item.type || 'uploaded';
+    }
+    if (!lat || !lon) return;
+    const m = createMarker({ lat, lon, title, desc, type, risk: 'Custom' });
+    m.addTo(map); allMarkers.push(m); count++;
+  });
+  alert(`✓ Loaded ${count} points from JSON/GeoJSON`);
+}
+
+// ─── SCROLL ANIMATIONS ───
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
